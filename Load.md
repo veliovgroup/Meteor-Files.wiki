@@ -11,7 +11,7 @@ Write file to FS from remote URL and add record to Files collection
  - Returns {*Files*} - Current Meteor.Files instance
 
 ```javascript
-this.Images = new Meteor.Files({collectionName: 'Images'});
+var Images = new Meteor.Files({collectionName: 'Images'});
 
 Images.load('https://raw.githubusercontent.com/VeliovGroup/Meteor-Files/master/logo.png', {
   fileName: 'logo.png',
