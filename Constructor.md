@@ -16,7 +16,7 @@
  - `namingFunction` {*Function*} - Function which returns `String`
     * Default value: `String.rand`
  - `permissions` {*Number*} - FS-permissions (access rights) in octal, like `0755` or `0777`
-    * Default value: `0777`
+    * Default value: `0755`
  - `integrityCheck` {*Boolean*} - CRC file check
     * Default value: `true`
  - `strict` {*Boolean*} - Strict mode for partial content, if is `true` server will return `416` response code, when `range` is not specified
