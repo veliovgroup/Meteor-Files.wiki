@@ -20,13 +20,17 @@ if (Meteor.isClient) {
 
 To get download URL for file, you only need `fileRef` object, so there is no need for subscription:
 ```html
-<a href="{{fileURL fileRef}}?download=true" target="_parent" download>{{fileRef.name}}</a>
+<a href="{{fileURL fileRef}}?download=true" target="_parent" download>
+  {{fileRef.name}}
+</a>
 ```
 
 To get specific version of the file use second argument `version`:
 __Note:__ If requested version of file is not available - the original file will be returned
 ```html
-<a href="{{fileURL fileRef 'small'}}?download=true" target="_parent" download>{{fileRef.name}}</a>
+<a href="{{fileURL fileRef 'small'}}?download=true" target="_parent" download>
+  {{fileRef.name}}
+</a>
 ```
 
 To display thumbnail:
