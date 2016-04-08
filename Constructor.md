@@ -6,7 +6,7 @@
     * Default value: `assets/app/uploads`. Relative to running script
  - `collectionName` {*String*} - Collection name
     * Default value: `MeteorUploadFiles`
- - `cacheControl` {*String*} - Default `Cache-Control` header, by default: `public, max-age=31536000, s-maxage=31536000`
+ - `cacheControl` {*String*} - Set `Cache-Control` header, default: `public, max-age=31536000, s-maxage=31536000`
  - `throttle` {*Number* | *false*} - Throttle download speed in *bps*, by default is `false`
  - `downloadRoute` {*String*} - Server Route used to retrieve files
     * Default value: `/cdn/storage`
