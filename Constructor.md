@@ -10,7 +10,7 @@
  - `throttle` {*Number* | *false*} - Throttle download speed in *bps*, by default is `false`
  - `downloadRoute` {*String*} - Server Route used to retrieve files
     * Default value: `/cdn/storage`
- - `schema` {*Object*} - Collection Schema (See [Schema](https://github.com/VeliovGroup/Meteor-Files/wiki/Schema). Use to change schema rules, for example make `extension`, required. [Default value](https://github.com/VeliovGroup/Meteor-Files/wiki/Schema)
+ - `schema` {*Object*} - Collection Schema. Use to change schema rules, for example make `extension`, required. [Default value](https://github.com/VeliovGroup/Meteor-Files/wiki/Schema)
  - `chunkSize` {*Number*} - Upload chunk size
     * Default value: `272144`
  - `namingFunction` {*Function*} - Function which returns `String`
