@@ -1,5 +1,5 @@
 ##### `insert(settings)` [*Client*]
-*Upload image to Server via DDP.*
+*Upload file to Server via DDP.*
 
 `settings` is __required__ object:
  - `file` {*File*} or {*Object*} - [REQUIRED] HTML5 `files` item, like in change event: `event.currentTarget.files[0]`
