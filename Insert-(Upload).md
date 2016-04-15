@@ -18,6 +18,7 @@
     * __return__ `true` to continue
     * __return__ `false` to abort or {*String*} to abort upload with message
  - `streams` {*Number*|dynamic} - Quantity of parallel upload streams, `dynamic` is recommended
+ - `allowWebWorkers` {*Boolean*} - Use WebWorkers (*To avoid main thread blocking*) whenever feature is available in browser, default: true
  - `chunkSize` {*Number*|dynamic} - Chunk size for upload, `dynamic` is recommended
  - `onAbort` {*Function*} - Callback, triggered when `abort()` method is called, argument:
     * `fileData` {*Object*}
