@@ -95,7 +95,7 @@ this.Images = new FilesCollection({
 
 #### Pass your own schema (*not recommended*):
 ```javascript
-var mySchema = { /* Your schema hre */ };
+var mySchema = { /* Your schema here */ };
 
 this.Images = new FilesCollection({
   collectionName: 'Images',
