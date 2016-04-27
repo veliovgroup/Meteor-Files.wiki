@@ -25,6 +25,8 @@ if (Meteor.isClient) {
 </a>
 ```
 
+-----
+
 ##### Get specific version of the file, pass second argument `version`:
 __Note:__ If requested version of file is not available - the original file will be returned.
 
@@ -37,6 +39,8 @@ For more info about file's subversions see: [create subversions](https://github.
 ```
 For `compare` helper see [ostrio:templatehelpers](https://atmospherejs.com/ostrio/templatehelpers)
 
+-----
+
 ##### Display thumbnail:
 __Note:__ If thumbnail (*subversion of the file*) is not available the original file will be returned.
 
@@ -44,6 +48,8 @@ For more info about file's subversions see: [create subversions](https://github.
 ```html
 <img src="{{fileURL fileRef 'thumb'}}" alt="{{fileRef.name}}" />
 ```
+
+-----
 
 ##### Example for video with multiple subversions:
 For more info about file's subversions see: [create subversions](https://github.com/VeliovGroup/Meteor-Files/wiki/Create-and-Manage-Subversions) section
