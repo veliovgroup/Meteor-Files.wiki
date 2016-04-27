@@ -115,7 +115,7 @@ Images = new FilesCollection({
 #### Attach schema [*Isomorphic*]:
 *Default schema is stored under* `Files.schema` *object.*
 
-*To attach schema, use/install [aldeed:collection2](https://github.com/aldeed/meteor-collection2) package.*
+*To attach schema, use/install [aldeed:collection2](https://github.com/aldeed/meteor-collection2) and [simple-schema](https://atmospherejs.com/aldeed/simple-schema) packages.*
 
 *You're free to modify/overwrite* `Files.schema` *object.*
 ```javascript
