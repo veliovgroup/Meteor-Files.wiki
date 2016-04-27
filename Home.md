@@ -14,8 +14,8 @@ Meteor-Files
     * Google Drive
     * Google Storage
     * any other with JS/REST API
- - Show upload speed
- - Show remaining upload time
+ - Display upload speed
+ - Display remaining upload time
  - Serving files
     * Make files `public`, so your proxy server like __nginx__ can serve them
     * Protect/Restrict access to files
