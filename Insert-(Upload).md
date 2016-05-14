@@ -36,13 +36,13 @@
    - `toggleUpload` {*Function*} - Toggle `continue`/`pause` if upload in the progress
    - `abort` {*Function*} - Abort current upload, then trigger `onAbort` callback
    - `estimateTime` {*ReactiveVar*} - Remaining upload time in milliseconds
-   - `estimateSpeed` {*ReactiveVar*} - Current upload speed in bytes/second, to convert into speed look on [filesize](https://github.com/avoidwork/filesize.js) package, usage: `filesize(estimateSpeed, {bits: true}) + '/s';`
-   - `state` {*ReactiveVar*} - String reflecting current state of the upload, with four possible values:
+   - `estimateSpeed` {*ReactiveVar*} - Current upload speed in bytes/second, to convert into speed, take a look on [filesize](https://github.com/avoidwork/filesize.js) package, usage: `filesize(estimateSpeed, {bits: true}) + '/s';`
+   - `state` {*ReactiveVar*} - String, indicates current state of the upload, with four possible values:
       * `active` - file is currently actively uploading
       * `paused` - file upload is paused
       * `aborted` - file upload has been aborted and can no longer be completed
       * `completed` - file has been successfully uploaded
-   - This object has support for next events:
+   - __This object has support for next events__:
       * `start` - Triggered when upload is started (*before sending first byte*) and validations was successful, arguments:
         - `error` - *Always* `null`
         - `fileData` {*Object*}
@@ -68,7 +68,7 @@
         - `error`
         - `fileRef` - {*Object*} File record from DB
 
-*When* `autoStart` *is* `false` *before calling* `.start()` *you can "pipe" data through any function, data comes as Base64 string (DataURL). You must return Base64 string from piping function, for more info - see example below. Do not forget to change file name, extension and mime-type if required.*
+*When* `autoStart` *is* `false` *before calling* `.start()` *you can "pipe" data through any function, data comes as Base64 string (DataURL). You must return Base64 string from piping function, for more info - see example below. __Do not forget to change file name, extension and mime-type if required__.*
 
 The `fileData` object (*see above*):
  - `size` {*Number*} - File size in bytes
