@@ -1,4 +1,4 @@
-##### `remove(selector)` [*Isomorphic*]
+##### `remove(selector[, cb])` [*Isomorphic*]
 
 *Remove records from FilesCollection and files from FS.*
 
