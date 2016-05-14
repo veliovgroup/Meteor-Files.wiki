@@ -23,7 +23,7 @@
     * __return__ `true` to continue
     * __return__ `false` to abort or {*String*} to abort upload with message
  - `settings.streams` {*Number*|dynamic} - Quantity of parallel upload streams, `dynamic` is recommended
- - `settings.allowWebWorkers` {*Boolean*} - Use WebWorkers (*To avoid main thread blocking*) whenever feature is available in browser, default: true
+ - `settings.allowWebWorkers` {*Boolean*} - Use WebWorkers (*To avoid main thread blocking*) whenever feature is available in browser, default: `true`
  - `settings.chunkSize` {*Number*|dynamic} - Chunk size for upload, `dynamic` is recommended
  - `autoStart` {*Boolean*} - Start upload immediately. If set to `false`, you need manually call `.start()` method on returned class. Useful to set EventListeners, before starting upload.
  - __Returns__ {*Object*}:
