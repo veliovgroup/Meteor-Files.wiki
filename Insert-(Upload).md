@@ -1,4 +1,4 @@
-##### `insert(settings)` [*Client*]
+##### `insert(settings[, autoStart])` [*Client*]
 *Upload file to Server via DDP.*
 
  - `settings` {*Object*} [REQUIRED]
@@ -25,7 +25,7 @@
  - `settings.streams` {*Number*|dynamic} - Quantity of parallel upload streams, `dynamic` is recommended
  - `settings.allowWebWorkers` {*Boolean*} - Use WebWorkers (*To avoid main thread blocking*) whenever feature is available in browser, default: `true`
  - `settings.chunkSize` {*Number*|dynamic} - Chunk size for upload, `dynamic` is recommended
- - `autoStart` {*Boolean*} - Start upload immediately. If set to `false`, you need manually call `.start()` method on returned class. Useful to set EventListeners, before starting upload.
+ - `autoStart` {*Boolean*} - Start upload immediately. If set to `false`, you need manually call `.start()` method on returned class. Useful to set EventListeners, before starting upload. Default: `true`
  - __Returns__ {*Object*}:
    - __Note__: same object is used as *__context__* in all callback functions (*see above*)
    - `file` {*File*} - Source file passed into method
