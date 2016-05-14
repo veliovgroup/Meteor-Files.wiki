@@ -2,6 +2,7 @@ Meteor-Files
 ========
 
 ### About:
+ - Event-driven API
  - Upload / Read files in Cordova app: __Cordva support__ (Any with support of `FileReader`)
  - Upload file(s) via DDP
     * Ready for small and large files (RAM used only for chunk reading - [read about `chunkSize`](https://github.com/VeliovGroup/Meteor-Files/wiki/Insert-(Upload)))
