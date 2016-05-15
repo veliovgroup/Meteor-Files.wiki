@@ -16,7 +16,7 @@
  - `namingFunction` {*Function*} - Function which returns `String`
     * Default value: `String.rand`
  - `permissions` {*Number*} - FS-permissions (access rights) in octal, like `0755` or `0777`
-    * Default value: `0755`
+    * Default value: `0644`
  - `integrityCheck` {*Boolean*} - [*SERVER*] CRC file check
     * Default value: `true`
  - `strict` {*Boolean*} - [*SERVER*] Strict mode for partial content, if is `true` server will return `416` response code, when `range` is not specified
@@ -86,7 +86,7 @@ Images = new FilesCollection({
   collectionName: 'Images',
   chunkSize: 1024*2048,
   throttle: 1024*512,
-  permissions: 0o777,
+  permissions: 0755,
   allowClientCode: false,
   cacheControl: 'public, max-age=31536000',
   onbeforeunloadMessage: function () {
