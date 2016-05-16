@@ -24,7 +24,7 @@
   <tbody>
     <tr>
       <td align="right">
-        <code>config</code> {<em>String</em>}
+        <code>config</code> {<em>Object</em>}
       </td>
       <td>
         Isomorphic
