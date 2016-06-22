@@ -29,7 +29,7 @@ var knox, bound, client, Request, cfdomain, Collections = {};
 if (Meteor.isServer) {
   // Fix CloudFront certificate issue
   // Read: https://github.com/chilts/awssum/issues/164
-  process.env.NODE_TLS_REJECT_UNAUTHORIZED = 0
+  process.env.NODE_TLS_REJECT_UNAUTHORIZED = 0;
 
   knox    = Npm.require('knox');
   Request = Npm.require('request');
