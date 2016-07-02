@@ -26,7 +26,7 @@ Meteor-Files
     * Multi-stream async upload (*faster than ever*)
  - Use third-party storage:
     * [AWS S3](https://github.com/VeliovGroup/Meteor-Files/wiki/AWS-S3-Integration)
-    * [DropBox](https://github.com/VeliovGroup/Meteor-Files/wiki/Third-party-storage)
+    * [DropBox](https://github.com/VeliovGroup/Meteor-Files/wiki/DropBox-Integration)
     * [GridFS](https://github.com/VeliovGroup/Meteor-Files/wiki/GridFS-Integration)
     * Google Drive
     * Google Storage
