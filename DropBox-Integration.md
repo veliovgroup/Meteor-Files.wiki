@@ -6,11 +6,11 @@ See [real, production code](https://github.com/VeliovGroup/Meteor-Files/blob/mas
 
 Prepare: install [dropbox-js](https://github.com/dropbox/dropbox-js):
 ```shell
-npm install --save dropbox
+npm install --save dropbox@=0.10.3
 ```
 Or:
 ```shell
-meteor npm install dropbox
+meteor npm install dropbox@=0.10.3
 ```
 
 Prepare: Get access to DropBox API:
@@ -165,7 +165,7 @@ Collections.files = new FilesCollection({
       // So, original link will stay always secure
       Request({
         url: path,
-        headers: _.pick(http.request.headers, 'range', 'accept-language', 'accept', 'accept-encoding', 'cache-control', 'pragma', 'connection')
+        headers: _.pick(http.request.headers, 'range', 'accept-language', 'accept', 'cache-control', 'pragma', 'connection', 'upgrade-insecure-requests', 'user-agent')
       }).pipe(http.response);
       return true;
     } else {
