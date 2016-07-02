@@ -4,7 +4,7 @@
 this.Videos = new FilesCollection({
   /* .. other options .. */
   collectionName: 'Videos',
-  onAfterUpload: function(fileRef) {
+  onAfterUpload: function(fileRaf) {
     var formats, sourceFile;
     sourceFile = ffmpeg(fileRef.path).noProfile();
     formats = {
