@@ -1,4 +1,4 @@
-##### `findOne(selector)` [*Isomorphic*]
+##### `findOne([selector, options])` [*Isomorphic*]
 
 Finds the first document that matches the selector, as ordered by sort and skip options.
 
@@ -10,11 +10,11 @@ Finds the first document that matches the selector, as ordered by sort and skip 
 var Images = new FilesCollection({collectionName: 'Images'});
 
 // Usage:
-// Set cursor
+// Set cursor:
 var file = Images.findOne({_id: 'Rfy2HLutYK4XWkwhm'});
 // Generate downloadable link:
 file.link();
-// Get cursor's data as plain Object
+// Get cursor's data as plain Object:
 file.get();
 file.get('_id'); // <-- returns sub-property value, if exists
 // Get cursor's data as reactive Object
@@ -29,8 +29,8 @@ file.remove(function (error) {
 });
 
 
-// Direct Collection usage
+// Direct Collection usage:
 Images.collection.findOne({_id: 'Rfy2HLutYK4XWkwhm'});
-// Remove record from collection
+// Remove record from collection:
 Images.collection.remove({_id: 'Rfy2HLutYK4XWkwhm'});
 ```
