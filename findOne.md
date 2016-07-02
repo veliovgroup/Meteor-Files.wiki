@@ -4,7 +4,7 @@ Finds the first document that matches the selector, as ordered by sort and skip 
 
  - `selector` {*String*|*Object*} - [Mongo-Style selector](http://docs.meteor.com/api/collections.html#selectors)
  - `options` {*Object*} - [Mongo-Style selector Options](http://docs.meteor.com/api/collections.html#sortspecifiers)
- - Returns {*[FileCollection](https://github.com/VeliovGroup/Meteor-Files/wiki/FileCursor)*}
+ - Returns {*[FileCursor](https://github.com/VeliovGroup/Meteor-Files/wiki/FileCursor)*}
 
 ```javascript
 var Images = new FilesCollection({collectionName: 'Images'});
