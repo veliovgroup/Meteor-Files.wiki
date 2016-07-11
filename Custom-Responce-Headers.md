@@ -1,4 +1,4 @@
-#### `FilesCollection` `config.responseHeaders` option
+#### `FilesCollection` `config.responseHeaders` option (*passed into [Constructor](https://github.com/VeliovGroup/Meteor-Files/wiki/Constructor)*)
 Allows to change default response headers.
 
 ##### Default function:
