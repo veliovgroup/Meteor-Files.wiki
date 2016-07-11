@@ -47,7 +47,7 @@ var Uploads = new FilesCollection({
     headers['Connection'] = 'keep-alive';
     headers['Content-Type'] = versionRef.type || 'application/octet-stream';
     headers['Accept-Ranges'] = 'bytes';
-    headers['Access-Control-Allow-Origin'] = '*';// &lt;-- Custom header
+    headers['Access-Control-Allow-Origin'] = '*';// <-- Custom header
     return headers;
   }
 });
