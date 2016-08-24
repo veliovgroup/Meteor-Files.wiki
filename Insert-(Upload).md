@@ -654,7 +654,6 @@ Images.insert({
   isBase64: true, // <— Mandatory
   fileName: 'pic.png' // <— Mandatory
 });
-```
 
 // As plain base64:
 Images.insert({
