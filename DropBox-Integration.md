@@ -1,204 +1,110 @@
-##### Use DropBox As Storage
+Meteor-Files
+========
 
-Example below shows how to store and serve uploaded file via DropBox. This example also covers file removing from both your application and DropBox.
+<table>
+  <tbody>
+    <tr>
+      <td>
+        <a href="https://themeteorchef.com/blog/giant-cotton-apron-awards-show"><img src="https://s3.amazonaws.com/tmc-post-content/gcaa-2016-winner-badge.svg"></a>
+      </td>
+      <td>
+        This package is the <strong><a href="https://themeteorchef.com/blog/giant-cotton-apron-awards-show" target="_blank">GCAA Winner 2016</a></strong>. Big thanks to Benjamin Willems and Ryan Glover (<em>The Chef</em>) and all <a href="https://themeteorchef.com" target="_blank">The Meteor Chef</a> team!
+      </td>
+    </tr>
+  </tbody>
+</table>
 
-See [real, production code](https://github.com/VeliovGroup/Meteor-Files-Demos/blob/master/demo/lib/files.collection.coffee)
+Please see our experimental [webrtc-data-channel](https://github.com/VeliovGroup/Meteor-Files/tree/webrtc-data-channel) branch. Feedback is highly appreciated!
 
-Prepare: install [dropbox-js](https://github.com/dropbox/dropbox-js):
-```shell
-npm install --save dropbox@=0.10.3
-```
-Or:
-```shell
-meteor npm install dropbox@=0.10.3
-```
+### About:
+ - Event-driven API
+ - Upload / Read files in Cordova app: __Cordva support__ (Any with support of `FileReader`)
+ - Upload via *HTTP*, [*RTC/DC*](https://github.com/VeliovGroup/Meteor-Files/tree/webrtc-data-channel) or *DDP*, [read about difference](https://github.com/VeliovGroup/Meteor-Files/wiki/About-Upload-Transports)
+ - File upload:
+    * Ready for small and large files (RAM used only for chunk reading - [read about `chunkSize`](https://github.com/VeliovGroup/Meteor-Files/wiki/Insert-(Upload)))
+    * Pause / Resume upload
+    * Auto-pause when connection to server is interrupted
+    * Multi-stream async upload (*faster than ever*)
+ - [Use third-party storage](https://github.com/VeliovGroup/Meteor-Files/wiki/Third-party-storage):
+    * [AWS S3](https://github.com/VeliovGroup/Meteor-Files/wiki/AWS-S3-Integration)
+    * [DropBox](https://github.com/VeliovGroup/Meteor-Files/wiki/DropBox-Integration)
+    * [GridFS](https://github.com/VeliovGroup/Meteor-Files/wiki/GridFS-Integration)
+    * Google Drive
+    * [Google Storage](https://github.com/VeliovGroup/Meteor-Files/wiki/Google-Cloud-Storage-Integration)
+    * any other with JS/REST API
+ - Display upload speed
+ - Display remaining upload time
+ - Serving files:
+    * Make files `public`, so your proxy server like __nginx__ can serve them
+    * Protect/Restrict access to files
+    * Files CRC check (*integrity check*)
+ - Write to file system (*FS*):
+    * Automatically writes files on FS and special Collection
+    * `path`, collection name, schema, chunk size and naming function is under your control
+    * Support for file subversions, like thumbnails, audio/video file formats, revisions, and etc.
+ - Streaming via HTTP:
+    * Correct `mime-type` and `Content-Range` headers
+    * Correct `206` and `416` responses
+    * Following [RFC 2616](https://tools.ietf.org/html/rfc2616)
+ - Download via HTTP:
+    * You able to specify `route`
+    * Download is ready for small and large files, with support of progressive (`chunked`) download
+ - Store wherever you like:
+    * You may use `Meteor-Files` as temporary storage
+    * After file is uploaded and stored on FS you able to `mv` or `cp` its content, see [3rd-party storage integration](https://github.com/VeliovGroup/Meteor-Files/wiki/Third-party-storage) examples
+ - Support of non-Latin (non-Roman) file names
+ - Subscribe on files (*collections*) you need
 
-Prepare: Get access to DropBox API:
- - Go to https://www.dropbox.com/developers (*Sign(in|up) if required*)
- - Click on [Create your app](https://www.dropbox.com/developers/apps/create)
- - Choose "*Dropbox API*"
- - Choose "*App folder*"
- - Type-in your application name
- - Go to you application's *settings*
- - Click on "*Enable additional users*"
- - Obtain "*App key*" for `key` in `new Dropbox.Client({})`
- - Obtain "*App secret*" for `secret` in `new Dropbox.Client({})`
- - Obtain "*Generated access token*" (Click on "*Generate Access token*") for `token` in `new Dropbox.Client({})`
+### ToC:
+##### API:
+ - [`FilesCollection` Constructor](https://github.com/VeliovGroup/Meteor-Files/wiki/Constructor) [*Isomorphic*] - Initialize FilesCollection
+   * [SimpleSchema Integration](https://github.com/VeliovGroup/Meteor-Files/wiki/Constructor#attach-schema-isomorphic)
+   * [Collection `deny` rules](https://github.com/VeliovGroup/Meteor-Files/wiki/Constructor#deny-collection-interaction-on-client-server)
+   * [Collection `allow` rules](https://github.com/VeliovGroup/Meteor-Files/wiki/Constructor#allow-collection-interaction-on-client-server)
+   * [Control upload access](https://github.com/VeliovGroup/Meteor-Files/wiki/Constructor#use-onbeforeupload-to-avoid-unauthorized-upload)
+   * [Control remove access](https://github.com/VeliovGroup/Meteor-Files/wiki/Constructor#use-onbeforeremove-to-avoid-unauthorized-remove)
+ - [`FileCursor` Class](https://github.com/VeliovGroup/Meteor-Files/wiki/FileCursor) - Instance of this class is returned from `.findOne()` method
+   * `remove(callback)` - {*undefined*} - Remove document
+   * `link()` - {*String*} - Returns downloadable URL to File
+   * `get(property)` - {*Object*|*mix*} - Returns current document as a plain Object
+   * `fetch()` - {[*Object*]}- Returns current document as plain Object in Array
+   * `with()` - {*FileCursor*} - Returns reactive version of current FileCursor
+ - [`FilesCursor` Class](https://github.com/VeliovGroup/Meteor-Files/wiki/FilesCursor) - Instance of this class is returned from `.find()` method
+   * `fetch()` - {*[Object]*} - Returns all matching document(s) as an Array
+   * `count()` - {*Number*} - Returns the number of documents that match a query
+   * `remove(callback)` - {*undefined*} - Removes all documents that match a query
+   * `forEach(callback, context)` - {*undefined*} - Call `callback` once for each matching document
+   * `each()` - {*[FileCursor]*} - Returns an Array of `FileCursor` made for each document on current Cursor
+   * `observe(callbacks)` - {*Object*} - Functions to call to deliver the result set as it changes
+   * `observeChanges(callbacks)` - {*Object*} - Watch a query. Receive callbacks as the result set changes
+   * [See all methods](https://github.com/VeliovGroup/Meteor-Files/wiki/FilesCursor)
+ - [Default Collection Schema](https://github.com/VeliovGroup/Meteor-Files/wiki/Schema)
+   * [Attach SimpleSchema and Collection2](https://github.com/VeliovGroup/Meteor-Files/wiki/Schema#attach-schema-recommended)
+   * [Extend Schema](https://github.com/VeliovGroup/Meteor-Files/wiki/Schema#extend-default-schema)
+   * [Override Schema](https://github.com/VeliovGroup/Meteor-Files/wiki/Schema#pass-your-own-schema-not-recommended)
+ - [`write()`](https://github.com/VeliovGroup/Meteor-Files/wiki/Write) [*Server*] - Write `Buffer` to FS and FilesCollection
+ - [`load()`](https://github.com/VeliovGroup/Meteor-Files/wiki/Load) [*Server*] - Write file to FS and FilesCollection from remote URL
+ - [`addFile()`](https://github.com/VeliovGroup/Meteor-Files/wiki/addFile) [*Server*] - Add local file to FilesCollection from FS
+ - [`findOne()`](https://github.com/VeliovGroup/Meteor-Files/wiki/findOne) [*Isomorphic*] - Find one file in FilesCollection
+ - [`find()`](https://github.com/VeliovGroup/Meteor-Files/wiki/find) [*Isomorphic*] - Create cursor for FilesCollection
+ - [`insert()`](https://github.com/VeliovGroup/Meteor-Files/wiki/Insert-(Upload)) [*Client*] - Upload file to server
+   * [`FileUpload.pipe()`](https://github.com/VeliovGroup/Meteor-Files/wiki/Insert-(Upload)#piping)
+ - [`remove()`](https://github.com/VeliovGroup/Meteor-Files/wiki/remove) [*Isomorphic*] - Remove files from FilesCollection and unlink from FS
+ - [`unlink()`](https://github.com/VeliovGroup/Meteor-Files/wiki/unlink) [*Server*] - Unlink file from FS
+ - [`link()`](https://github.com/VeliovGroup/Meteor-Files/wiki/link) [*Isomorphic*] - Generate downloadable link
+ - [`collection`](https://github.com/VeliovGroup/Meteor-Files/wiki/collection) [*Isomorphic*] - `Meteor.Collection` instance
+ - [Template helper `fileURL`](https://github.com/VeliovGroup/Meteor-Files/wiki/Template-Helper) [*Client*] - Generate downloadable link in template
 
-```javascript
-var Dropbox, Request, bound, client, fs, Collections = {};
+##### Examples:
+ - [Third-party storage (AWS S3, DropBox, GridFS and Google Storage)](https://github.com/VeliovGroup/Meteor-Files/wiki/Third-party-storage)
+ - [Resize, create thumbnail for uploaded image](https://github.com/VeliovGroup/Meteor-Files-Demos/blob/master/demo/server/image-processing.coffee)
+ - [File subversions](https://github.com/VeliovGroup/Meteor-Files/wiki/Create-and-Manage-Subversions) - Create video file with preview and multiple formats
+ - [React - Example](https://github.com/VeliovGroup/Meteor-Files/wiki/React-Example) - React with a progress bar and component with links to view, re-name, and delete the files
+ - [Converting from CollectionFS/CFS](https://github.com/VeliovGroup/Meteor-Files/wiki/Converting-from-CollectionFS) - Live conversion from the depreciated CFS to Meteor-Files (*Amazon S3 specifically, but applies to all*)
 
-if (Meteor.isServer) {
-  Dropbox = Npm.require('dropbox');
-  Request = Npm.require('request');
-  fs = Npm.require('fs');
-  bound = Meteor.bindEnvironment(function(callback) {
-    return callback();
-  });
-  client = new Dropbox.Client({
-    key: 'xxx',
-    secret: 'xxx',
-    token: 'xxxxxxxxxxxxxxxxxx'
-  });
-}
+##### Related Packages:
+ - [pyfiles (meteor-python-files))](https://github.com/VeliovGroup/meteor-python-files) Python Client for Meteor-Files package
+ - [meteor-autoform-file](https://github.com/VeliovGroup/meteor-autoform-file) - Upload and manage files with [autoForm](https://github.com/aldeed/meteor-autoform)
 
-Collections.files = new FilesCollection({
-  debug: false, // Change to `true` for debugging
-  throttle: false,
-  storagePath: 'assets/app/uploads/uploadedFiles',
-  collectionName: 'uploadedFiles',
-  allowClientCode: false,
-  onAfterUpload: function(fileRef) {
-    // In onAfterUpload callback we will move file to DropBox
-    var self = this;
-    var makeUrl = function(stat, fileRef, version, triesUrl) {
-      if (triesUrl == null) {
-        triesUrl = 0;
-      }
-      client.makeUrl(stat.path, {
-        long: true,
-        downloadHack: true
-      }, function(error, xml) {
-        // Store downloadable link in file's meta object
-        bound(function() {
-          if (error) {
-            if (triesUrl < 10) {
-              Meteor.setTimeout(function() {
-                makeUrl(stat, fileRef, version, ++triesUrl);
-              }, 2048);
-            } else {
-              console.error(error, {
-                triesUrl: triesUrl
-              });
-            }
-          } else if (xml) {
-            var upd = {
-              $set: {}
-            };
-            upd['$set']["versions." + version + ".meta.pipeFrom"] = xml.url;
-            upd['$set']["versions." + version + ".meta.pipePath"] = stat.path;
-            self.collection.update({
-              _id: fileRef._id
-            }, upd, function(error) {
-              if (error) {
-                console.error(error);
-              } else {
-                // Unlink original files from FS
-                // after successful upload to DropBox
-                self.unlink(self.collection.findOne(fileRef._id), version);
-              }
-            });
-          } else {
-            if (triesUrl < 10) {
-              Meteor.setTimeout(function() {
-                makeUrl(stat, fileRef, version, ++triesUrl);
-              }, 2048);
-            } else {
-              console.error("client.makeUrl doesn't returns xml", {
-                triesUrl: triesUrl
-              });
-            }
-          }
-        });
-      });
-    };
-
-    var writeToDB = function(fileRef, version, data, triesSend) {
-      // DropBox already uses random URLs
-      // No need to use random file names
-      if (triesSend == null) {
-        triesSend = 0;
-      }
-      client.writeFile(fileRef._id + "-" + version + "." + fileRef.extension, data, function(error, stat) {
-        bound(function() {
-          if (error) {
-            if (triesSend < 10) {
-              Meteor.setTimeout(function() {
-                writeToDB(fileRef, version, data, ++triesSend);
-              }, 2048);
-            } else {
-              console.error(error, {
-                triesSend: triesSend
-              });
-            }
-          } else {
-            // Generate downloadable link
-            makeUrl(stat, fileRef, version);
-          }
-        });
-      });
-    };
-
-    var readFile = function(fileRef, vRef, version, triesRead) {
-      if (triesRead == null) {
-        triesRead = 0;
-      }
-      fs.readFile(vRef.path, function(error, data) {
-        bound(function() {
-          if (error) {
-            if (triesRead < 10) {
-              readFile(fileRef, vRef, version, ++triesRead);
-            } else {
-              console.error(error);
-            }
-          } else {
-            writeToDB(fileRef, version, data);
-          }
-        });
-      });
-    };
-
-    var sendToStorage = function(fileRef) {
-      _.each(fileRef.versions, function(vRef, version) {
-        readFile(fileRef, vRef, version);
-      });
-    };
-
-    sendToStorage(fileRef);
-  },
-  interceptDownload: function(http, fileRef, version) {
-    var path, ref, ref1, ref2;
-    path = (ref = fileRef.versions) != null ? (ref1 = ref[version]) != null ? (ref2 = ref1.meta) != null ? ref2.pipeFrom : void 0 : void 0 : void 0;
-    if (path) {
-      // If file is moved to DropBox
-      // We will pipe request to DropBox
-      // So, original link will stay always secure
-      Request({
-        url: path,
-        headers: _.pick(http.request.headers, 'range', 'accept-language', 'accept', 'cache-control', 'pragma', 'connection', 'upgrade-insecure-requests', 'user-agent')
-      }).pipe(http.response);
-      return true;
-    } else {
-      // While file is not yet uploaded to DropBox
-      // We will serve file from FS
-      return false;
-    }
-  }
-});
-
-if (Meteor.isServer) {
-  // Intercept File's collection remove method
-  // to remove file from DropBox
-  var _origRemove = Collections.files.remove;
-
-  Collections.files.remove = function(search) {
-    var cursor = this.collection.find(search);
-    cursor.forEach(function(fileRef) {
-      _.each(fileRef.versions, function(vRef) {
-        var ref;
-        if (vRef != null ? (ref = vRef.meta) != null ? ref.pipePath : void 0 : void 0) {
-          client.remove(vRef.meta.pipePath, function(error) {
-            bound(function() {
-              if (error) {
-                console.error(error);
-              }
-            });
-          });
-        }
-      });
-    });
-    // Call original method
-    _origRemove.call(this, search);
-  };
-}
-```
+##### Articles:
+ - [MongoDB with Replica Set & OpLog setup](https://veliovgroup.com/article/2qsjtNf8NSB9XxZDh/mongodb-replica-set-with-oplog) - Find out how to speed-up *reactivity* in your Meteor application
