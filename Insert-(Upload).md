@@ -48,13 +48,7 @@
         Upload as base64 string, useful for data taken from <code>canvas</code>
       </td>
       <td>
-        Example:
-<pre><code>Images.insert({
-  file: 'data:image/png,base64str…’,
-  isBase64: true, // — Mandatory
-  fileName: 'pic.png', // — Mandatory
-  type: 'image/png'
-});</code></pre>
+        [See Examples](https://github.com/VeliovGroup/Meteor-Files/wiki/Insert-(Upload)#upload-base64-string)
       </td>
     </tr>
     <tr>
