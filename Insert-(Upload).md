@@ -48,7 +48,7 @@
         Upload as base64 string, useful for data taken from <code>canvas</code>
       </td>
       <td>
-        [See Examples](https://github.com/VeliovGroup/Meteor-Files/wiki/Insert-(Upload)#upload-base64-string)
+        <a href="https://github.com/VeliovGroup/Meteor-Files/wiki/Insert-(Upload)#upload-base64-string">See Examples</a>
       </td>
     </tr>
     <tr>
