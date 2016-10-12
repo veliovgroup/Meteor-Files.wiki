@@ -51,8 +51,8 @@
         Example:
 <pre><code>Images.insert({
   file: 'data:image/png,base64str…’,
-  isBase64: true, // <— Mandatory
-  fileName: 'pic.png', // <— Mandatory
+  isBase64: true, // — Mandatory
+  fileName: 'pic.png', // — Mandatory
   type: 'image/png'
 });</code></pre>
       </td>
