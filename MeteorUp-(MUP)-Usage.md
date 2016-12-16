@@ -54,13 +54,13 @@ module.exports = {
 ### Images constructor example
 ```javascript
 Images = new FilesCollection({
-	debug: true,
-	storagePath: '/images',
-	permissions: 0774,
-	parentDirPermissions: 0774,
-	collectionName: 'Images',
-	allowClientCode: false, // Disallow remove files from Client
-	onBeforeUpload: function(file) {
+  debug: true,
+  storagePath: '/images',
+  permissions: 0774,
+  parentDirPermissions: 0774,
+  collectionName: 'Images',
+  allowClientCode: false, // Disallow remove files from Client
+  onBeforeUpload: function(file) {
     // Allow upload files under 10MB, and only in png/jpg/jpeg formats
     if (file.size <= 1024*1024*10 && /png|jpg|jpeg/i.test(file.extension)) {
       return true;
