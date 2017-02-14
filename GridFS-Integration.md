@@ -2,7 +2,7 @@
 
 Example below shows how to handle (store, serve, remove) uploaded files via GridFS.
 
-Please note - by default all files will be served with `200` response code, which is fine if you planning to deal only with small files, or not planning to serve files back to users (*use only upload and storage*). For support of `206` partioan content see [this article](https://github.com/VeliovGroup/Meteor-Files/wiki/GridFS---206-Streaming).
+Please note - by default all files will be served with `200` response code, which is fine if you planning to deal only with small files, or not planning to serve files back to users (*use only upload and storage*). For support of `206` partial content see [this article](https://github.com/VeliovGroup/Meteor-Files/wiki/GridFS---206-Streaming).
 
 ### Preparation
 
