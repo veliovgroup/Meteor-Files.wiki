@@ -1,5 +1,3 @@
-# Example on using [MeteorUp](https://github.com/kadirahq/meteor-up)
-
 ### Brief
 [MeteorUp (MUP)](https://github.com/kadirahq/meteor-up) uses Docker, and by default, there is no volume mounted on the server. Therefore, even if `storagePath` is declared in constructor, files that are being uploaded are still being stored in cache, and on every deploy, all the uploaded files __get erased__.
 
@@ -56,8 +54,8 @@ module.exports = {
 Images = new FilesCollection({
   debug: true,
   storagePath: '/images',
-  permissions: 0774,
-  parentDirPermissions: 0774,
+  permissions: 0o774,
+  parentDirPermissions: 0o774,
   collectionName: 'Images',
   allowClientCode: false, // Disallow remove files from Client
   onBeforeUpload: function(file) {
