@@ -1,66 +1,24 @@
-##### `remove(selector[, cb])` [*Isomorphic*]
+##### `link(fileRef [, version])` [*Isomorphic*]
 
-Remove records from FilesCollection and files from FS.
+Create downloadable link.
 
-  - `selector` {*Object*} - See [Mongo Selectors](http://docs.meteor.com/#selectors)
-  - `cb` {*Function*} - Callback, with one `error` argument
-  - Returns {*FilesCollection*} - Current FilesCollection instance
+  - `fileRef` {*Object*} - Object returned from MongoDB collection, like: `FilesCollection.collection.findOne({})`
+  - `version` {*String*} - File's subversion name, default: `original`. If requested subversion isn't found, `original` will be returned
+  - Returns {*String*} - Full URL to file
 
 ```js
 import { FilesCollection } from 'meteor/ostrio:files';
 const Images = new FilesCollection({collectionName: 'Images'});
 
 // Usage:
-// Drop collection's data and remove all associated files from FS
-Images.remove({});
-// Remove particular file
-Images.remove({_id: 'Rfy2HLutYK4XWkwhm'});
+Images.collection.find({}).forEach(function (fileRef) {
+  Images.link(fileRef);
+});
+
+Images.findOne({}).link();
+// Get thumbnail subversion
+Images.findOne({}).link('thumbnail');
 // Equals to above
-Images.findOne({_id: 'Rfy2HLutYK4XWkwhm'}).remove();
-
-
-// Direct Collection usage
-// Remove record(s) ONLY from collection
-Images.collection.remove({});
-
-// Using callback
-Images.remove({_id: 'Rfy2HLutYK4XWkwhm'}, (error) => {
-  if (error) {
-    console.error(`File wasn't removed, error:  ${error.reason}`);
-  } else {
-    console.info('File successfully removed');
-  }
-});
-```
-
-*Use onBeforeRemove to avoid unauthorized actions, for more info see [onBeforeRemove callback](https://github.com/VeliovGroup/Meteor-Files/wiki/Constructor#use-onbeforeremove-to-avoid-unauthorized-remove)*
-
-```js
-import { FilesCollection } from 'meteor/ostrio:files';
-const Images = new FilesCollection({
-  collectionName: 'Images',
-  allowClientCode: true,
-  onBeforeRemove(cursor) {
-    const records = cursor.fetch();
-
-    if (records && records.length) {
-      if (this.userId) {
-        const user = this.user();
-        // Assuming user.profile.docs is array
-        // with file's records _id(s)
-
-        for (let i = 0, len = records.length; i < len; i++) {
-          const file = records[i];
-          if (!~user.profile.docs.indexOf(file._id)) {
-            // Return false if at least one document
-            // is not owned by current user
-            return false;
-          }
-        }
-      }
-    }
-
-    return true;
-  }
-});
+const fileRef = Images.collection.findOne({});
+Images.link(fileRef, 'thumbnail');
 ```
