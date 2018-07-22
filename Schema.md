@@ -1,11 +1,11 @@
-##### Schema
+# Schema
 
 *Below is default Files collection schema. Please keep default schema structure when extending it!. To pass your own schema use* `schema` *property when passing config to* [`FilesCollection`](https://github.com/VeliovGroup/Meteor-Files/wiki/Constructor) *constructor.*
 
 For more info see [Collection2](https://github.com/aldeed/meteor-collection2) and [simple-schema](https://atmospherejs.com/aldeed/simple-schema) packages.
 
-```javascript
-var defaultSchema = {
+```js
+const defaultSchema = {
   _id: {
     type: String
   },
@@ -53,9 +53,11 @@ var defaultSchema = {
   },
   mime: {
     type: String,
+    optional: true
   },
   'mime-type': {
     type: String,
+    optional: true
   },
   _storagePath: {
     type: String
@@ -90,24 +92,29 @@ var defaultSchema = {
 };
 ```
 
-#### Attach schema (*Recommended*):
+## Attach schema (*Recommended*):
+
 *Although this package comes with schema it isn't enabled (attached) by default (since v1.5.0), you're free to use it or not. To attach schema you need to install [Collection2](https://github.com/aldeed/meteor-collection2) and [simple-schema](https://atmospherejs.com/aldeed/simple-schema) packages separately.*
-```javascript
-Images = new FilesCollection({ collectionName: 'Images'});
+
+```js
+import { FilesCollection } from 'meteor/ostrio:files';
+const Images = new FilesCollection({ collectionName: 'Images'});
 Images.collection.attachSchema(new SimpleSchema(Images.schema));
 ```
 
-#### Extend default schema:
+## Extend default schema:
 
 The default schema is available as a static property of `FilesCollection`, so you can extend it using a library like underscore:
-```javascript
-var mySchema = _.extend(FilesCollection.schema, {
+
+```js
+import { FilesCollection } from 'meteor/ostrio:files';
+const mySchema = Object.assign({}, FilesCollection.schema, {
   myProp: {
     type: String
   }
 });
 
-Images = new FilesCollection({
+const Images = new FilesCollection({
   collectionName: 'Images',
   schema: mySchema
 });
@@ -116,26 +123,29 @@ Images.collection.attachSchema(new SimpleSchema(mySchema));
 
 Or with ES6 object spread syntax:
 
-```javascript
+```js
+import { FilesCollection } from 'meteor/ostrio:files';
 const mySchema = {
-  ...FilesCollection.schema
+  ...FilesCollection.schema,
   myProp: {
     type: String
   }
-});
+};
 
-export default Images = new FilesCollection({
+const Images = new FilesCollection({
   collectionName: 'Images',
   schema: mySchema
 });
 Images.collection.attachSchema(new SimpleSchema(mySchema));
 ```
 
-#### Pass your own schema (*not recommended*):
-```javascript
-var mySchema = { /* Your schema here */ };
+## Pass your own schema (*not recommended*):
 
-this.Images = new FilesCollection({
+```js
+import { FilesCollection } from 'meteor/ostrio:files';
+const mySchema = { /* Your schema here */ };
+
+const Images = new FilesCollection({
   collectionName: 'Images',
   schema: mySchema
 });
