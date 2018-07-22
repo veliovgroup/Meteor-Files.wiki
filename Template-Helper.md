@@ -50,7 +50,7 @@ For `compare` helper see [ostrio:templatehelpers](https://atmospherejs.com/ostri
 #### Change base URI, pass third argument `URIBase`:
 
 ```handlebars
-<img src="{{fileURL fileRef 'small' 'https://other-domain.com/'}}">
+<img src="{{fileURL fileRef 'original' 'https://other-domain.com/'}}">
 ```
 
 -----
