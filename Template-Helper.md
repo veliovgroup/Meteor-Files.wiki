@@ -1,4 +1,4 @@
-##### Template Helper `fileURL` [*Client*]
+### Template Helper `fileURL` [*Client*]
 
 ```js
 import { Meteor }          from 'meteor/meteor';
@@ -20,7 +20,7 @@ if (Meteor.isClient) {
 }
 ```
 
-##### Get download URL for file, pass `fileRef` object to helper:
+#### Get download URL for file, pass `fileRef` object to helper:
 
 ```handlebars
 <a href="{{fileURL fileRef}}?download=true" target="_parent" download="{{fileRef.name}}">
@@ -30,7 +30,7 @@ if (Meteor.isClient) {
 
 -----
 
-##### Get specific version of the file, pass second argument `version`:
+#### Get specific version of the file, pass second argument `version`:
 
 __Note:__ If requested version of file is not available - the original file will be returned.
 
@@ -47,7 +47,7 @@ For `compare` helper see [ostrio:templatehelpers](https://atmospherejs.com/ostri
 
 -----
 
-##### Display thumbnail:
+#### Display thumbnail:
 
 __Note:__ If thumbnail (*subversion of the file*) is not available the original file will be returned.
 
@@ -59,7 +59,7 @@ For more info about file's subversions see: [create subversions](https://github.
 
 -----
 
-##### Example for video with multiple subversions:
+#### Example for video with multiple subversions:
 
 For more info about file's subversions see: [create subversions](https://github.com/VeliovGroup/Meteor-Files/wiki/Create-and-Manage-Subversions) section
 
