@@ -24,8 +24,8 @@ const cursor = Images.find(); // <-- Returns FilesCursor Instance
   - `forEach(callback, context)` - {*undefined*} - Call `callback` once for each matching document, sequentially and synchronously.
     - `callback` - {*Function*} - Function to call. It will be called with three arguments: the `file`, a 0-based index, and cursor itself
     - `context` - {*Object*} - An object which will be the value of `this` inside `callback`
-    - `each()` - {*[FileCursor]*} - Returns an Array of `FileCursor` made for each document on current Cursor. Useful when using in `{{#each FilesCursor#each}}...{{/each}}` block template helper
-    - `map(callback, context)` - {*Array*} - Map `callback` over all matching documents. Returns an Array
+  - `each()` - {*[FileCursor]*} - Returns an Array of `FileCursor` made for each document on current Cursor. Useful when using in `{{#each FilesCursor#each}}...{{/each}}` block template helper
+  - `map(callback, context)` - {*Array*} - Map `callback` over all matching documents. Returns an Array
     - `callback` - {*Function*} - Function to call. It will be called with three arguments: the `file`, a 0-based index, and cursor itself
     - `context` - {*Object*} - An object which will be the value of `this` inside `callback`
   - `current()` - {*Object*|*undefined*} - Returns current item on Cursor, if available
