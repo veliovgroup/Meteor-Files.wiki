@@ -1,3 +1,5 @@
+# Use AWS:S3 As Storage
+
 The example below shows how to store and serve uploaded file via S3. This also covers removing the files from S3 when removed from *FilesCollection*.
 
 First, install aws-sdk [Official AWS SDK Docs](http://docs.aws.amazon.com/AWSJavaScriptSDK/latest/AWS/S3.html)
@@ -29,6 +31,7 @@ Prepare: Get access to AWS S3:
   * Follow the steps from [this procedure - (to the step where policy and user is created)](https://vincetocco.com/backup-your-servers-automatically-to-amazon-aws-s3/)
     * Create an S3 bucket in preferred region
     * Get an "Access Key Id" and "Secret Key"
+    * Note that in order to delete files from S3 you will additionally have to add the action "s3:DeleteObject" to the created policy.
 
 ## Settings.json
 
