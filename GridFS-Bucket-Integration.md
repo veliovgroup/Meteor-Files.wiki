@@ -144,7 +144,7 @@ const createInterceptDownload = bucket =>
       });
 
       readStream.on('end', () => {
-        http.response.end('end');
+        http.response.end(); // don't pass parameters to end() or it will be attached to the file's binary stream
       });
 
       readStream.on('error', () => {
@@ -155,10 +155,25 @@ const createInterceptDownload = bucket =>
       });
 
       http.response.setHeader('Cache-Control', this.cacheControl);
-      http.response.setHeader('Content-Disposition', `inline; filename="${file.name}"`);
+      http.response.setHeader('Content-Disposition', getContentDisposition(file.name, http?.params?.query?.download));
     }
     return Boolean(gridFsFileId) // Serve file from either GridFS or FS if it wasn't uploaded yet
   }
+
+/**
+ * Will initiate download, if links are called with ?download="true" queryparam.
+ **/
+const getContentDisposition = (name, downloadFlag) => {
+  const dispositionType = (downloadFlag === 'true')
+    ? 'attachment;'
+    : 'inline;'
+
+  const encodedName = encodeURIComponent(fileName)
+  const dispositionName = `filename="${encodedName}"; filename=*UTF-8"${encodedName}";`
+  const dispositionEncoding = 'charset=utf-8'
+
+  return `${dispositionType} ${dispositionName} ${dispositionEncoding}`
+}
 ``` 
 
 #### 5. Create remove handler
